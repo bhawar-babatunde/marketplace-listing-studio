@@ -15,7 +15,7 @@ import {
   deduplicateStoredPhotos,
 } from "../../utils/image-dedup";
 
-// Mutex lock to strictly ensure no parallel scraping (one product at a time per AGENTS.md rule)
+// Mutex lock to strictly ensure no parallel scraping (one product at a time per scraping policy)
 let isScrapingLocked = false;
 
 // Marketplace to Amazon domain mapping
@@ -62,7 +62,7 @@ export class PlaywrightScraperProvider implements ProductProvider {
     isScrapingLocked = true;
 
     try {
-      // 1. Random 2-5 second delay before scraping (per AGENTS.md rule)
+      // 1. Random 2-5 second delay before scraping (per scraping policy)
       const randomDelay = Math.floor(Math.random() * 3000) + 2000;
       await new Promise((resolve) => setTimeout(resolve, randomDelay));
 
