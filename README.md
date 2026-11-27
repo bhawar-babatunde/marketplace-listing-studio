@@ -14,14 +14,14 @@ using the Gemini API. It handles strategy, copy generation, image plans, and A+ 
 
 ## Preview
 
-![Listing Studio Screenshot](screenshot.png)
+*(Screenshots coming soon)*
 
 ## Quick Setup
 
 1. Clone the repository:
    ```bash
-   git clone <repo-url>
-   cd listing-studio-template
+   git clone https://github.com/bhawar-babatunde/marketplace-listing-studio.git
+   cd marketplace-listing-studio
    ```
 2. Install packages:
    ```bash
@@ -31,7 +31,13 @@ using the Gemini API. It handles strategy, copy generation, image plans, and A+ 
    ```bash
    cp .env.example .env
    ```
-4. Launch application and worker:
+   > **Windows note**: On Windows, copy `.env.example` to `.env` in File Explorer (the `cp` command does not work in Command Prompt). In PowerShell, you can use `Copy-Item .env.example .env`, or `copy .env.example .env` in Command Prompt.
+
+4. Get a Gemini API key (Optional):
+   - Obtain a key from [Google AI Studio](https://aistudio.google.com/) and paste it into `GEMINI_API_KEY` in `.env`.
+   - **Recommended**: Start with `MOCK_AI=true` (set by default in `.env.example`) to explore and test the entire UI and workflow offline without calling live APIs or incurring costs.
+
+5. Launch application and worker:
    ```bash
    npm run start:all
    ```
