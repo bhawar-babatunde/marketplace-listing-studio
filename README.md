@@ -58,5 +58,4 @@ Automated data retrieval is provided strictly for your own internal product rese
 
 ## Disclaimer
 
-Listing Studio is an independent tool and is not affiliated with, endorsed by, or sponsored
-by Amazon, Shopify, Pixii, Google, or any third-party brands.
+This project is not affiliated with any commercial listing tool.

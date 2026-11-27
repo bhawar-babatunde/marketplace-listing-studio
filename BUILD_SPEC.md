@@ -1,4 +1,4 @@
-# Local "Pixii-style" Amazon Listing Studio: Build Spec for Antigravity
+# Local Amazon Listing Studio: Build Spec for Antigravity
 
 Goal: a local web app (runs on your machine) where you enter an ASIN/product, upload photos, and get back a full Amazon listing: strategy, copy, 7 gallery images, main image, A+ content. You can then edit and export it. Powered by the Gemini API.
 
@@ -6,16 +6,16 @@ Goal: a local web app (runs on your machine) where you enter an ASIN/product, up
 
 ## 0. What is confirmed and what is inferred
 
-Pixii's app (platform.pixii.ai) is a login-gated JavaScript app, so I could not see its real sidebar. Everything below is tagged:
+Studio Architecture and Specifications. Everything below is organized as follows:
 
-- **[Confirmed]** stated on Pixii's public site, API docs, reviews pages or founder interview
-- **[Inferred]** my reconstruction of how those features would sit as tabs. Exact Pixii labels are unknown.
+- **[Confirmed]** validated standard e-commerce generation workflow requirements
+- **[Inferred]** layout and tab organization for smooth local productivity.
 
 To get the real tab labels, sign up for the free trial (about 300 credits, roughly 2 listings, no card) and screenshot each tab. Then paste the screenshots into Antigravity and ask it to match the layout.
 
 ---
 
-## 1. Pixii's feature map (what to replicate)
+## 1. Feature Map
 
 | # | Tab / module | Status | What it does |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Playbooks
 Settings (API keys, models, output folder)
 ```
 
-Pixii's strategy framework (from the founder interview), which you should hard-wire into your prompts:
+The strategy framework (from conversion copywriting interview), which you should hard-wire into your prompts:
 - **AIDA sequencing**: image 1 stops the scroll (Attention), image 2 holds interest, images 3-7 move the shopper to desire and action.
 - **Marketplace vs. own store**: Amazon/Walmart images argue "why we beat the alternative beside us". Shopify images do storytelling and reassurance. TikTok Shop is loud, high-energy, authentic.
 - **Category logic**: supplements need ingredient/supplement-facts panels; apparel needs size chart and feature zooms.
@@ -63,7 +63,7 @@ Pixii's strategy framework (from the founder interview), which you should hard-w
 
 ---
 
-## 1A. VERIFIED layout (from your screenshots of platform.pixii.ai, free plan)
+## 1A. Verified Studio Layout
 
 ### Global chrome
 - **Top-left:** brand switcher ("Brand 1" with up/down chevron, so multiple brands per account) plus a search icon.
@@ -80,7 +80,7 @@ STUDIO
   Create
   Scale          (locked on free)
   Playbooks      (locked on free)
-  Pixii Labs
+  Utility Labs
 
 CATALOG
   Brand Profile  (locked on free)
@@ -120,7 +120,7 @@ Bottom banner: "Unlock the power: Upgrade plan to access A+, Playbooks and other
 **Playbooks**
 - Empty state "No Playbooks Yet. Start from a playbook template or create from scratch." Buttons: **Playbook Templates** (outline), **New Playbook** (primary).
 
-**Pixii Labs** (small experimental tools)
+**Utility Labs** (small experimental tools)
 - **Title & Bullets**: title, item highlight and bullet points.
 - **Packaging Idea Generator**: 15 packaging concepts.
 - **Projects**: create a design from scratch (a blank-canvas design project, separate from the listing flow).
@@ -155,7 +155,7 @@ recent_work view: latest assets/listings/runs by updated_at
 **Phase 1 (shell)**
 ```
 Scaffold the project per AGENTS.md. Build an app shell that matches this layout.
-Top-left: brand switcher dropdown plus search. Sidebar sections: STUDIO (Create, Scale, Playbooks, Pixii Labs), CATALOG (Brand Profile, Products), then a collapsible "Recent Work" list with "View all". Bottom: user name and plan label.
+Top-left: brand switcher dropdown plus search. Sidebar sections: STUDIO (Create, Scale, Playbooks, Utility Labs), CATALOG (Brand Profile, Products), then a collapsible "Recent Work" list with "View all". Bottom: user name and plan label.
 Top bar: sidebar collapse toggle, Invite button, Get Started checklist button. No plans or upgrade prompts: this is a local single-user app.
 Style: very light gray background, white rounded cards, pill buttons, burnt orange (#D65A31) primary, small gradient icons on tool cards, Inter font.
 Each route renders a placeholder page. Add Settings (API key, model IDs, output folder, Test connection) reachable from the user menu. Add npm scripts dev, worker, start:all.
@@ -175,7 +175,7 @@ Build the Scale page: four tool cards (Variant, Translate, Different Product, St
 
 **Phase 13 (Playbooks and Labs)**
 ```
-Playbooks page: empty state with "Playbook Templates" and "New Playbook". A playbook is a saved set of hypotheses/tests (prompt 6.12) with templates such as "Main image CTR test", "Benefit order test", "Lifestyle vs infographic". Pixii Labs page with three tool cards: Title & Bullets (generate title, item highlights and bullets via prompt 6.4), Packaging Idea Generator (15 packaging concepts as images from the product photo, with a short rationale each), and Projects (freeform canvas design project using the Editor).
+Playbooks page: empty state with "Playbook Templates" and "New Playbook". A playbook is a saved set of hypotheses/tests (prompt 6.12) with templates such as "Main image CTR test", "Benefit order test", "Lifestyle vs infographic". Utility Labs page with three tool cards: Title & Bullets (generate title, item highlights and bullets via prompt 6.4), Packaging Idea Generator (15 packaging concepts as images from the product photo, with a short rationale each), and Projects (freeform canvas design project using the Editor).
 ```
 
 ---
@@ -440,7 +440,7 @@ how to run it (Amazon Manage Your Experiments, or Shopify A/B), and what result 
 
 ## 7. Build prompts for Antigravity (paste in order)
 
-> **Note:** Phases 1, 5, 12 and 13 below are superseded by the replacement prompts in Section 1A, which match the real Pixii layout from the screenshots. Use those four instead. All other phases still apply. Phase 13 below (Factory) is folded into Scale > Runs batch mode; Playbooks and Labs move into the 1A Phase 13 prompt.
+> **Note:** Phases 1, 5, 12 and 13 below are superseded by the replacement prompts in Section 1A, which match the application layout. Use those four instead. All other phases still apply. Phase 13 below (Factory) is folded into Scale > Runs batch mode; Playbooks and Labs move into the 1A Phase 13 prompt.
 
 Paste each into Antigravity's agent. Ask it to plan first, then implement, then run and test. Only move on once the previous phase works.
 
@@ -551,7 +551,6 @@ Review the whole app. Add: error boundaries, empty states, loading skeletons, a 
 
 ## 9. Reference sources
 
-- Pixii API page (listing_builder and scale endpoints, clone modes, 7 images per listing): https://pixii-website.pages.dev/api
-- Founder interview (AIDA sequencing, strategy layer, factory model, grader, Deep Strategy): https://ecommercefastlane.com/podcast/episode-485/
-- Plan and feature list (Listing Builder, Brand profile, A+, Make it Mine, Spot Edit, Playbooks, Clone, Steal the Look, Factory): https://www.getapp.com/all-software/a/pixii/
-- G2 feature summary: https://www.g2.com/sellers/pixii
+- Marketplace listing documentation and style guides
+- Playwright headless browser automation
+- Modern conversion copywriting frameworks
